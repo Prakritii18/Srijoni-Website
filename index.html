@@ -252,8 +252,8 @@ section{padding:4rem 2rem;position:relative;}
 /* ============================================================
    HERO
    ============================================================ */
-.hero{height:100vh;min-height:640px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;}
-.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;filter:brightness(1.15) saturate(1.05);}
+.hero{height:100vh;height:100dvh;min-height:640px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;opacity:1;filter:brightness(1.15) saturate(1.05);}
 .hero-canvas{position:absolute;inset:0;width:100%;height:100%;}
 .hero-mesh{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 25%,rgba(var(--deep-red-rgb),0.28),transparent 60%);mix-blend-mode:screen;}
 .hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(13,5,0,0.15) 0%,rgba(13,5,0,0.05) 42%,rgba(13,5,0,0.92) 100%);}
@@ -614,6 +614,12 @@ footer{background:#050100;padding:6rem 2rem 2rem;position:relative;overflow:hidd
   .puja-2026-tabs{overflow-x:auto;}
   .p-tab{padding:0.8rem 1.2rem;font-size:0.7rem;white-space:nowrap;}
   .footer-wordmark{font-size:22vw;}
+  .hero{min-height:520px;max-height:820px;}
+  .hero-video{object-position:center 38%;}
+  .about-stats{grid-template-columns:repeat(2,1fr);gap:0.9rem;}
+  .stat-box{padding:1.4rem 1.1rem;}
+  .stat-num{font-size:2rem;}
+  .stat-label{font-size:0.66rem;}
 }
 @media(max-width:600px){
   .hero-title{font-size:clamp(2.8rem,12vw,4rem);}
@@ -627,6 +633,10 @@ footer{background:#050100;padding:6rem 2rem 2rem;position:relative;overflow:hidd
   .nav-logo-img{height:46px;}
   .nav-logo-sub{font-size:0.5rem;letter-spacing:0.26em;margin-top:0.1rem;}
   .pre-bar{width:120px;bottom:9vh;}
+  .hero{min-height:460px;}
+}
+@media(max-width:380px){
+  .about-stats{grid-template-columns:1fr;}
 }
 </style>
 </head>
