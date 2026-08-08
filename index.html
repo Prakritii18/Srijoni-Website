@@ -537,6 +537,13 @@ section{padding:4rem 2rem;position:relative;}
 .footer-social.contact-social a:hover{background:rgba(var(--gold-rgb),0.22);}
 @media(max-width:700px){
   .contact-columns{grid-template-columns:1fr;gap:0;}
+  .contact-item{max-width:320px;margin:0 auto;}
+  .footer-social.contact-social{max-width:320px;margin-left:auto;margin-right:auto;justify-content:center;order:5;}
+  .contact-col{display:contents;}
+  .contact-col:nth-child(1) .contact-item:nth-child(1){order:1;}
+  .contact-col:nth-child(1) .contact-item:nth-child(2){order:2;}
+  .contact-col:nth-child(2) .contact-item:nth-child(1){order:3;}
+  .contact-col:nth-child(2) .contact-item:nth-child(2){order:4;}
 }
 /* ===== DONATE ===== */
 .donate{background:var(--bg2);text-align:center;overflow:hidden;}
