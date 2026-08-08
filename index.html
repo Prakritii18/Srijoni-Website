@@ -590,7 +590,6 @@ footer{background:#050100;padding:6rem 2rem 2rem;position:relative;overflow:hidd
 .footer-legal{display:flex;gap:1.5rem;flex-wrap:wrap;}
 .footer-legal a{font-size:0.72rem;color:rgba(253,246,227,0.5);text-decoration:none;transition:color 0.3s;letter-spacing:0.08em;}
 .footer-legal a:hover{color:var(--gold);}
-.policy-modal .modal-box{max-width:700px;}
 
 /* ===== BACK TO TOP w/ progress ring ===== */
 .back-to-top{position:fixed;bottom:2rem;right:2rem;width:52px;height:52px;border-radius:50%;background:rgba(10,3,0,0.85);border:none;color:var(--gold);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity 0.3s,transform 0.3s;z-index:900;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
@@ -1501,9 +1500,9 @@ footer{background:#050100;padding:6rem 2rem 2rem;position:relative;overflow:hidd
       <div class="footer-col">
         <h4>Policies</h4>
         <ul>
-          <li><a href="#privacy-policy" onclick="openModal('privacyModal');return false;">Privacy Policy</a></li>
-          <li><a href="#refund-policy" onclick="openModal('refundModal');return false;">Refund Policy</a></li>
-          <li><a href="#terms-conditions" onclick="openModal('termsModal');return false;">Terms &amp; Conditions</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="refund-policy.html">Refund Policy</a></li>
+          <li><a href="terms-conditions.html">Terms &amp; Conditions</a></li>
         </ul>
       </div>
 
@@ -1553,60 +1552,15 @@ footer{background:#050100;padding:6rem 2rem 2rem;position:relative;overflow:hidd
     <div class="footer-bottom">
       <div class="footer-copy">© 2026 Srijoni Cultural Society. All rights reserved.</div>
       <div class="footer-legal">
-        <a href="#privacy-policy" onclick="openModal('privacyModal');return false;">Privacy Policy</a>
-        <a href="#refund-policy" onclick="openModal('refundModal');return false;">Refund Policy</a>
-        <a href="#terms-conditions" onclick="openModal('termsModal');return false;">Terms &amp; Conditions</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="refund-policy.html">Refund Policy</a>
+        <a href="terms-conditions.html">Terms &amp; Conditions</a>
       </div>
     </div>
   </div>
 </footer>
 
 <!-- ===== POLICY MODALS ===== -->
-<div class="modal-overlay policy-modal" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
-  <div class="modal-box">
-    <button class="modal-close" onclick="closeModal('privacyModal')" aria-label="Close">&times;</button>
-    <p class="modal-label">Legal</p>
-    <h2 class="modal-title" id="privacyModalTitle">Privacy Policy</h2>
-    <div class="modal-divider"></div>
-    <div class="modal-body">
-      <p>Srijoni Cultural Society is committed to protecting your privacy. Any personal information you provide (name, email, phone) is used solely for communication related to our events and activities.</p>
-      <p>We do not sell, trade, or share your personal information with third parties. Data collected through our website is stored securely and used only for the purposes of membership, event registration, and updates.</p>
-      <p>By submitting a form on this website, you consent to us contacting you regarding Srijoni activities. You may request removal from our mailing list at any time by emailing us.</p>
-      <p style="color:rgba(253,246,227,0.4);font-size:0.82rem;">Last updated: June 2026. Full policy to be drafted by legal counsel.</p>
-    </div>
-  </div>
-</div>
-
-<div class="modal-overlay policy-modal" id="refundModal" role="dialog" aria-modal="true" aria-labelledby="refundModalTitle">
-  <div class="modal-box">
-    <button class="modal-close" onclick="closeModal('refundModal')" aria-label="Close">&times;</button>
-    <p class="modal-label">Legal</p>
-    <h2 class="modal-title" id="refundModalTitle">Refund Policy</h2>
-    <div class="modal-divider"></div>
-    <div class="modal-body">
-      <p>Donations made to Srijoni Cultural Society are non-refundable, as they are used immediately for community and cultural activities.</p>
-      <p>For event registrations or membership fees, refund requests may be considered on a case-by-case basis if submitted at least 7 days prior to the event. Please contact us at connect@srijoni.org for refund queries.</p>
-      <p style="color:rgba(253,246,227,0.4);font-size:0.82rem;">Last updated: June 2026. Full policy to be drafted by legal counsel prior to payment gateway integration.</p>
-    </div>
-  </div>
-</div>
-
-<div class="modal-overlay policy-modal" id="termsModal" role="dialog" aria-modal="true" aria-labelledby="termsModalTitle">
-  <div class="modal-box">
-    <button class="modal-close" onclick="closeModal('termsModal')" aria-label="Close">&times;</button>
-    <p class="modal-label">Legal</p>
-    <h2 class="modal-title" id="termsModalTitle">Terms &amp; Conditions</h2>
-    <div class="modal-divider"></div>
-    <div class="modal-body">
-      <p>By using this website or registering with Srijoni Cultural Society, you agree to the following terms:</p>
-      <p>All content on this website is the property of Srijoni Cultural Society and may not be reproduced without permission. Information submitted through forms is used solely for the purposes described in our Privacy Policy.</p>
-      <p>Srijoni Cultural Society reserves the right to modify event schedules, venues, and programmes without prior notice. We are not liable for any inconvenience caused by such changes.</p>
-      <p>Payment gateway transactions (when available) are governed by the payment provider's terms and conditions in addition to these terms.</p>
-      <p style="color:rgba(253,246,227,0.4);font-size:0.82rem;">Last updated: June 2026. Full T&amp;C to be drafted by legal counsel prior to payment gateway integration.</p>
-    </div>
-  </div>
-</div>
-
 <!-- ===== BACK TO TOP ===== -->
 <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top, scroll progress indicator">
   <svg class="ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><circle class="fill" cx="26" cy="26" r="23"/></svg>
