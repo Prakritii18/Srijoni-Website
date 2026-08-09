@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Donation Receipt Generator | Srijoni Cultural Society</title>
+<meta name="robots" content="noindex, nofollow"/>
+<meta name="theme-color" content="#0D0500"/>
+<link rel="icon" href="assets/favicon.ico" type="image/x-icon"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--gold:#C8922A;--gold-rgb:200,146,42;--bg:#0D0500;--bg2:#0A0300;--cream:#FDF6E3;--border:rgba(200,146,42,0.18);--deep-red:#8B1A1A;}
+body{background:var(--bg);color:var(--cream);font-family:'Inter',sans-serif;line-height:1.6;}
+a{color:var(--gold);}
+header{padding:1.4rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;}
+.logo{display:flex;flex-direction:column;text-decoration:none;line-height:1;}
+.logo img{height:44px;width:auto;display:block;}
+.logo span{font-size:0.55rem;letter-spacing:0.3em;text-transform:uppercase;color:#fff;margin-top:0.25rem;}
+main{max-width:640px;margin:0 auto;padding:3rem 1.5rem 5rem;}
+.label{font-size:0.7rem;letter-spacing:0.4em;text-transform:uppercase;color:var(--gold);margin-bottom:0.9rem;}
+h1{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,5vw,2.4rem);margin-bottom:1rem;}
+.divider{width:60px;height:1px;background:var(--gold);margin-bottom:2.2rem;}
+.subtext{color:rgba(253,246,227,0.65);font-size:0.9rem;margin-bottom:2.5rem;}
+.field{margin-bottom:1.3rem;}
+.field label{display:block;font-size:0.78rem;letter-spacing:0.05em;text-transform:uppercase;color:rgba(253,246,227,0.7);margin-bottom:0.5rem;}
+.field input,.field select{width:100%;padding:0.75rem 0.9rem;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:6px;color:var(--cream);font-family:'Inter',sans-serif;font-size:0.95rem;outline:none;transition:border-color .2s;}
+.field input:focus,.field select:focus{border-color:var(--gold);}
+.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C8922A' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 0.9rem center;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+@media (max-width:560px){.row2{grid-template-columns:1fr;}}
+.submit-btn{margin-top:1rem;width:100%;padding:0.95rem;background:linear-gradient(135deg,var(--gold),#a8741f);border:none;border-radius:6px;color:#1A0A00;font-weight:600;font-size:0.95rem;letter-spacing:0.03em;cursor:pointer;transition:opacity .2s;}
+.submit-btn:hover{opacity:0.9;}
+.submit-btn:disabled{opacity:0.5;cursor:not-allowed;}
+.status{margin-top:1.2rem;padding:1rem 1.1rem;border-radius:6px;font-size:0.88rem;display:none;}
+.status.success{display:block;background:rgba(76,175,80,0.1);border:1px solid rgba(76,175,80,0.3);color:#a5d6a7;}
+.status.error{display:block;background:rgba(244,67,54,0.1);border:1px solid rgba(244,67,54,0.3);color:#ef9a9a;}
+.back{display:inline-block;margin-top:2.5rem;font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;color:var(--gold);border-bottom:1px solid rgba(var(--gold-rgb),0.4);padding-bottom:2px;}
+.required{color:var(--deep-red);}
+#gate{position:fixed;inset:0;z-index:1000;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:1.5rem;}
+#gate .gate-box{max-width:340px;width:100%;text-align:center;}
+#gate .gate-box img{height:52px;margin-bottom:1.5rem;}
+#gate .gate-box h2{font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:1.5rem;font-weight:500;}
+#gate input{width:100%;padding:0.75rem 0.9rem;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:6px;color:var(--cream);font-family:'Inter',sans-serif;font-size:0.95rem;outline:none;text-align:center;margin-bottom:1rem;}
+#gate input:focus{border-color:var(--gold);}
+#gate button{width:100%;padding:0.8rem;background:linear-gradient(135deg,var(--gold),#a8741f);border:none;border-radius:6px;color:#1A0A00;font-weight:600;font-size:0.9rem;cursor:pointer;}
+#gate .gate-error{color:#ef9a9a;font-size:0.82rem;margin-top:0.9rem;display:none;}
+#app{display:none;}
+</style>
+</head>
+<body>
+<div id="gate">
+  <div class="gate-box">
+    <img src="assets/logo.png" alt="Srijoni Cultural Society"/>
+    <h2>This page is password protected</h2>
+    <form id="gateForm">
+      <input type="password" id="gatePassword" placeholder="Enter password" autocomplete="current-password" required/>
+      <button type="submit">Unlock</button>
+      <div class="gate-error" id="gateError">Incorrect password. Please try again.</div>
+    </form>
+  </div>
+</div>
+<div id="app">
+<header>
+  <a class="logo" href="index.html">
+    <img src="assets/logo.png" alt="Srijoni Cultural Society"/>
+    <span>Cultural Society</span>
+  </a>
+</header>
+<main>
+  <p class="label">Internal Tool</p>
+  <h1>Donation Receipt Generator</h1>
+  <div class="divider"></div>
+  <p class="subtext">Fill in the donor's details below. A PDF receipt is generated and downloaded instantly to this device — save it and send it to the donor.</p>
+
+  <form id="receiptForm">
+    <div class="field">
+      <label for="donorName">Donor's Name <span class="required">*</span></label>
+      <input type="text" id="donorName" required/>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="mobile">Mobile Number <span class="required">*</span></label>
+        <input type="tel" id="mobile" pattern="[0-9]{10}" maxlength="10" required/>
+      </div>
+      <div class="field">
+        <label for="email">Email ID</label>
+        <input type="email" id="email"/>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="amount">Amount (Rs.) <span class="required">*</span></label>
+        <input type="number" id="amount" min="1" step="1" required/>
+      </div>
+      <div class="field">
+        <label for="purpose">Purpose <span class="required">*</span></label>
+        <select id="purpose" required>
+          <option value="" disabled selected>Select</option>
+          <option value="Membership">Membership</option>
+          <option value="Donation">Donation</option>
+          <option value="Sponsorship">Sponsorship</option>
+        </select>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="modeOfPayment">Mode of Payment <span class="required">*</span></label>
+        <select id="modeOfPayment" required>
+          <option value="" disabled selected>Select</option>
+          <option value="Cash">Cash</option>
+          <option value="UPI">UPI</option>
+          <option value="Bank Transfer">Bank Transfer</option>
+          <option value="Cheque">Cheque</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="dateOfPayment">Date of Payment <span class="required">*</span></label>
+        <input type="date" id="dateOfPayment" required/>
+      </div>
+    </div>
+    <div class="field">
+      <label for="collectedBy">Collected By <span class="required">*</span></label>
+      <select id="collectedBy" required>
+        <option value="" disabled selected>Select</option>
+        <option value="Amitabha Ganguly">Amitabha Ganguly</option>
+        <option value="Prashant Malik">Prashant Malik</option>
+        <option value="Anindita Bhatti">Anindita Bhatti</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
+    <div class="field" id="collectedByOtherWrap" style="display:none;">
+      <label for="collectedByOther">Collector's Name <span class="required">*</span></label>
+      <input type="text" id="collectedByOther"/>
+    </div>
+
+    <button type="submit" class="submit-btn" id="submitBtn">Generate &amp; Download Receipt</button>
+    <div class="status" id="statusBox"></div>
+  </form>
+
+  <a class="back" href="index.html">&larr; Back to Home</a>
+</main>
+</div>
+
+<script>
+// ---- Password gate (client-side only — a deterrent for casual visitors, not real security) ----
+const PAGE_PASSWORD = "Srijoni@2026";
+
+(function(){
+  const gate = document.getElementById('gate');
+  const app = document.getElementById('app');
+  if(sessionStorage.getItem('srijoni_receipt_auth') === 'true'){
+    gate.style.display = 'none';
+    app.style.display = 'block';
+  }
+  document.getElementById('gateForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const entered = document.getElementById('gatePassword').value;
+    if(entered === PAGE_PASSWORD){
+      sessionStorage.setItem('srijoni_receipt_auth', 'true');
+      gate.style.display = 'none';
+      app.style.display = 'block';
+      document.getElementById('dateOfPayment').valueAsDate = new Date();
+    }else{
+      document.getElementById('gateError').style.display = 'block';
+      document.getElementById('gatePassword').value = '';
+      document.getElementById('gatePassword').focus();
+    }
+  });
+})();
+</script>
+<script>
+// ---- Google Apps Script Web App URL (from script.google.com deployment) — handles the
+// sequential receipt number, saves the PDF to Drive, and logs every submission to a Sheet.
+// Leave blank to fall back to a local-only counter with no cloud save (until configured).
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz_mpGqqcsDmVy2bTiqZR2Qj8hcttXG54958tu1YjPCiQdKoYxyH-dlY5-jY8-1QVfN/exec";
+
+document.getElementById('collectedBy').addEventListener('change', function(){
+  document.getElementById('collectedByOtherWrap').style.display = this.value === 'Other' ? 'block' : 'none';
+});
+
+function numberToWordsIndian(num){
+  const a = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten',
+    'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+  const b = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+
+  function twoDigits(n){
+    if(n < 20) return a[n];
+    return b[Math.floor(n/10)] + (n%10 ? ' ' + a[n%10] : '');
+  }
+  function threeDigits(n){
+    if(n < 100) return twoDigits(n);
+    return a[Math.floor(n/100)] + ' Hundred' + (n%100 ? ' ' + twoDigits(n%100) : '');
+  }
+
+  num = Math.floor(num);
+  if(num === 0) return 'Zero';
+
+  let result = '';
+  const crore = Math.floor(num / 10000000); num %= 10000000;
+  const lakh = Math.floor(num / 100000); num %= 100000;
+  const thousand = Math.floor(num / 1000); num %= 1000;
+  const hundred = num;
+
+  if(crore) result += threeDigits(crore) + ' Crore ';
+  if(lakh) result += threeDigits(lakh) + ' Lakh ';
+  if(thousand) result += threeDigits(thousand) + ' Thousand ';
+  if(hundred) result += threeDigits(hundred);
+
+  return result.trim();
+}
+
+function formatDate(d){
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return String(d.getDate()).padStart(2,'0') + '-' + months[d.getMonth()] + '-' + d.getFullYear();
+}
+
+function getFiscalYearLabel(date){
+  const y = date.getFullYear();
+  const m = date.getMonth(); // 0 = Jan, 3 = Apr
+  const startYear = m >= 3 ? y : y - 1;
+  const twoDigit = n => String(n % 100).padStart(2, '0');
+  return twoDigit(startYear) + '-' + twoDigit(startYear + 1);
+}
+
+// Apps Script call helper — uses text/plain content-type so the browser sends a "simple"
+// request with no CORS preflight (Apps Script Web Apps don't handle OPTIONS preflights well).
+async function callAppsScript(payload){
+  const res = await fetch(APPS_SCRIPT_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  });
+  return res.json();
+}
+
+// Sequential, atomic counter from the Apps Script backend (locked server-side, so two people
+// submitting at once can't collide) — the fiscal year label is part of the key, so it
+// naturally restarts at 1 every April 1st. Falls back to a per-device localStorage counter
+// only if the script isn't configured yet or is briefly unreachable.
+async function getNextReceiptNumber(fyLabel){
+  if(APPS_SCRIPT_URL){
+    try{
+      const json = await callAppsScript({ action: 'nextNumber', fyLabel: fyLabel });
+      if(json.success && typeof json.value === 'number') return json.value;
+      throw new Error('Unexpected Apps Script response');
+    }catch(err){
+      console.warn('Apps Script counter unavailable, using local fallback counter:', err);
+    }
+  }
+  const lsKey = 'srijoni_receipt_counter_' + fyLabel;
+  const next = parseInt(localStorage.getItem(lsKey) || '0', 10) + 1;
+  localStorage.setItem(lsKey, String(next));
+  return next;
+}
+
+function sanitizeForFilename(str){
+  return String(str).replace(/[\/\\:*?"<>|]/g, '_').trim();
+}
+
+function buildReceiptPDF(data){
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+  const pageWidth = doc.internal.pageSize.getWidth();
+  const marginX = 56;
+  let y = 70;
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(20);
+  doc.setTextColor(139, 26, 26);
+  doc.text('Srijoni Cultural Society', pageWidth - marginX, y, { align: 'right' });
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9);
+  doc.setTextColor(60, 60, 60);
+  y += 16;
+  doc.text('Regn No: R/GBN/09407/2025-2026', pageWidth - marginX, y, { align: 'right' });
+  y += 13;
+  doc.text('(Registered under The Society Act, 1860)', pageWidth - marginX, y, { align: 'right' });
+
+  y += 40;
+  doc.setDrawColor(200, 146, 42);
+  doc.setLineWidth(1);
+  doc.line(marginX, y, pageWidth - marginX, y);
+
+  y += 36;
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(16);
+  doc.setTextColor(20, 20, 20);
+  doc.text('DONATION RECEIPT', pageWidth / 2, y, { align: 'center' });
+  doc.setLineWidth(0.75);
+  const titleWidth = doc.getTextWidth('DONATION RECEIPT');
+  doc.line(pageWidth/2 - titleWidth/2, y + 4, pageWidth/2 + titleWidth/2, y + 4);
+
+  y += 46;
+  const colLeftLabelX = marginX;
+  const colLeftValX = marginX + 95;
+  const colRightLabelX = pageWidth/2 + 20;
+  const colRightValX = pageWidth/2 + 110;
+  const lineGap = 24;
+
+  function row(labelL, valL, labelR, valR){
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10.5);
+    doc.setTextColor(20,20,20);
+    doc.text(labelL, colLeftLabelX, y);
+    if(labelR){ doc.text(labelR, colRightLabelX, y); }
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(50,50,50);
+    doc.text(String(valL || '-'), colLeftValX, y);
+    if(labelR){ doc.text(String(valR || '-'), colRightValX, y); }
+    y += lineGap;
+  }
+
+  row("Donor's Name:", data.donorName, 'Receipt No:', data.receiptNo);
+  row('Mobile:', data.mobile, 'Date:', data.dateOfReceipt);
+  row('Email:', data.email || '-', 'Date of Payment:', data.dateOfPayment);
+
+  y += 20;
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(11);
+  doc.setTextColor(20,20,20);
+  doc.text('Dear ' + data.donorName + ',', marginX, y);
+
+  y += 28;
+  const amountWords = numberToWordsIndian(data.amount) + ' Only';
+  const thankText = 'Thank you for your donation of Rs. ' + data.amount.toLocaleString('en-IN') +
+    ' (Rupees ' + amountWords + ') through ' + data.modeOfPayment + ' towards ' + data.purpose + '.';
+  const thankLines = doc.splitTextToSize(thankText, pageWidth - marginX*2);
+  doc.text(thankLines, marginX, y);
+  y += thankLines.length * 16 + 12;
+
+  const ackText = 'We acknowledge your generous support, which enables us to continue our community-focused efforts.';
+  const ackLines = doc.splitTextToSize(ackText, pageWidth - marginX*2);
+  doc.text(ackLines, marginX, y);
+  y += ackLines.length * 16 + 30;
+
+  doc.text('Sincerely,', marginX, y);
+  y += 18;
+  doc.setFont('helvetica', 'bold');
+  doc.text('Team Srijoni', marginX, y);
+
+  y += 34;
+  doc.setFont('helvetica', 'normal');
+  doc.text('Collected by: ' + data.collectedBy, marginX, y);
+
+  const footerY = doc.internal.pageSize.getHeight() - 50;
+  doc.setFontSize(8.5);
+  doc.setTextColor(120,120,120);
+  doc.text('This is a computer generated receipt and does not need any signature.', pageWidth/2, footerY, { align: 'center' });
+
+  return doc;
+}
+
+// Saves the PDF to Drive and logs the submission to the Sheet, both via the Apps Script backend.
+async function saveToGoogle(data, pdfBase64, fileBase){
+  if(!APPS_SCRIPT_URL) return { saved: false, reason: 'no-script-url' };
+  try{
+    const json = await callAppsScript({ action: 'save', data: data, pdfBase64: pdfBase64, fileBase: fileBase });
+    return { saved: !!json.success, driveLink: json.driveLink || '', reason: json.error || '' };
+  }catch(err){
+    console.warn('Saving to Google failed (local download still succeeded):', err);
+    return { saved: false, reason: 'network-error' };
+  }
+}
+
+document.getElementById('receiptForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const statusBox = document.getElementById('statusBox');
+  const submitBtn = document.getElementById('submitBtn');
+  statusBox.className = 'status';
+  statusBox.style.display = 'none';
+
+  const collectedBySelect = document.getElementById('collectedBy').value;
+  const collectedByOtherVal = document.getElementById('collectedByOther').value.trim();
+
+  if(collectedBySelect === 'Other' && !collectedByOtherVal){
+    statusBox.className = 'status error';
+    statusBox.textContent = "Please enter the collector's name.";
+    statusBox.style.display = 'block';
+    document.getElementById('collectedByOther').focus();
+    return;
+  }
+
+  const collectedBy = collectedBySelect === 'Other' ? collectedByOtherVal : collectedBySelect;
+  const paymentDateObj = new Date(document.getElementById('dateOfPayment').value + 'T00:00:00');
+  const now = new Date();
+  const fyLabel = getFiscalYearLabel(now);
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Generating...';
+
+  try{
+    const counterValue = await getNextReceiptNumber(fyLabel);
+    const receiptNo = 'SCS/' + String(counterValue).padStart(3, '0') + '/' + fyLabel;
+
+    const data = {
+      donorName: document.getElementById('donorName').value.trim(),
+      mobile: document.getElementById('mobile').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      amount: Number(document.getElementById('amount').value),
+      purpose: document.getElementById('purpose').value,
+      modeOfPayment: document.getElementById('modeOfPayment').value,
+      dateOfPayment: formatDate(paymentDateObj),
+      collectedBy: collectedBy,
+      receiptNo: receiptNo,
+      dateOfReceipt: formatDate(now)
+    };
+
+    const fileBase = sanitizeForFilename(receiptNo) + '_' + sanitizeForFilename(data.donorName);
+    const doc = buildReceiptPDF(data);
+    doc.save(fileBase + '.pdf');
+
+    const pdfBase64 = doc.output('datauristring').split(',')[1];
+    const saveResult = await saveToGoogle(data, pdfBase64, fileBase);
+
+    statusBox.className = 'status success';
+    statusBox.textContent = 'Receipt ' + data.receiptNo + ' generated and downloaded.' +
+      (saveResult.saved ? ' A copy was saved to Google Drive and logged.' :
+        (APPS_SCRIPT_URL ? ' (Cloud save failed — please save this copy manually.)' : ' (Cloud save not configured yet — this copy exists only on this device.)'));
+    statusBox.style.display = 'block';
+    this.reset();
+    document.getElementById('dateOfPayment').valueAsDate = new Date();
+    document.getElementById('collectedByOtherWrap').style.display = 'none';
+  }catch(err){
+    console.error(err);
+    statusBox.className = 'status error';
+    statusBox.textContent = 'Something went wrong generating the receipt. Please try again.';
+    statusBox.style.display = 'block';
+  }finally{
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Generate & Download Receipt';
+  }
+});
+</script>
+</body>
+</html>
