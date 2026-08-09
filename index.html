@@ -486,6 +486,12 @@ section{padding:4rem 2rem;position:relative;}
 .mosaic-cell:hover .mosaic-label{opacity:1;transform:translateY(0);}
 .c1{background:#1A0800;}.c2{background:#0F0A02;}.c3{background:#140000;}.c4{background:#02100A;}.c5{background:#1A0300;}.c6{background:#0A0A00;}.c7{background:#180A14;}.c8{background:#000A1A;}
 .gallery-note{margin-top:1.5rem;font-size:0.75rem;color:rgba(253,246,227,0.45);letter-spacing:0.15em;text-transform:uppercase;}
+.gallery-more-wrap{margin-top:2rem;}
+.lightbox-overlay{position:fixed;inset:0;background:rgba(5,2,0,0.94);z-index:3000;display:none;align-items:center;justify-content:center;padding:2rem;}
+.lightbox-overlay.active{display:flex;}
+.lightbox-overlay img{max-width:100%;max-height:90vh;box-shadow:0 20px 60px rgba(0,0,0,0.6);}
+.lightbox-close{position:absolute;top:1.2rem;right:1.5rem;font-size:2rem;color:var(--cream);cursor:pointer;background:none;border:none;line-height:1;padding:0.5rem;}
+@media(max-width:600px){.lightbox-overlay{padding:0.75rem;}}
 
 /* ===== SPONSORS ===== */
 .sponsors{background:var(--bg2);}
@@ -1197,14 +1203,17 @@ footer{background:#050100;padding:6rem 2rem 2rem;position:relative;overflow:hidd
 
   <div id="gtab-puja" class="g-content active">
     <div class="mosaic stagger stagger-scale" role="list">
-      <div class="mosaic-cell c1" role="listitem"><div class="mosaic-inner">Pratima</div><div class="mosaic-label">The Idol</div></div>
-      <div class="mosaic-cell c2" role="listitem"><div class="mosaic-inner">Aarti</div><div class="mosaic-label">Sandhya Aarti</div></div>
-      <div class="mosaic-cell c3" role="listitem"><div class="mosaic-inner">Dhak</div><div class="mosaic-label">The Drummers</div></div>
-      <div class="mosaic-cell c4" role="listitem"><div class="mosaic-inner">Dance</div><div class="mosaic-label">Cultural Night</div></div>
-      <div class="mosaic-cell c5" role="listitem"><div class="mosaic-inner">Bhog</div><div class="mosaic-label">Community Feast</div></div>
-      <div class="mosaic-cell c6" role="listitem"><div class="mosaic-inner">Children</div><div class="mosaic-label">Little Devotees</div></div>
-      <div class="mosaic-cell c7" role="listitem"><div class="mosaic-inner">Sindur</div><div class="mosaic-label">Sindur Khela</div></div>
-      <div class="mosaic-cell c8" role="listitem"><div class="mosaic-inner">Visarjan</div><div class="mosaic-label">The Farewell</div></div>
+      <div class="mosaic-cell c1" role="listitem" onclick="openLightbox('assets/Gallary%20Pictures/Puja-Web/1.jpg')"><div class="mosaic-inner" style="background-image:url('assets/Gallary%20Pictures/Puja-Web/1.jpg');background-size:cover;background-position:center;"></div><div class="mosaic-label">The Idol</div></div>
+      <div class="mosaic-cell c2" role="listitem" onclick="openLightbox('assets/Gallary%20Pictures/Puja-Web/6.jpg')"><div class="mosaic-inner" style="background-image:url('assets/Gallary%20Pictures/Puja-Web/6.jpg');background-size:cover;background-position:center;"></div><div class="mosaic-label">Sandhya Aarti</div></div>
+      <div class="mosaic-cell c3" role="listitem" onclick="openLightbox('assets/Gallary%20Pictures/Puja-Web/7.jpg')"><div class="mosaic-inner" style="background-image:url('assets/Gallary%20Pictures/Puja-Web/7.jpg');background-size:cover;background-position:center;"></div><div class="mosaic-label">The Drummers</div></div>
+      <div class="mosaic-cell c4" role="listitem" onclick="openLightbox('assets/Gallary%20Pictures/Puja-Web/4.jpg')"><div class="mosaic-inner" style="background-image:url('assets/Gallary%20Pictures/Puja-Web/4.jpg');background-size:cover;background-position:center;"></div><div class="mosaic-label">Cultural Night</div></div>
+      <div class="mosaic-cell c5" role="listitem" onclick="openLightbox('assets/Gallary%20Pictures/Puja-Web/3.jpg')"><div class="mosaic-inner" style="background-image:url('assets/Gallary%20Pictures/Puja-Web/3.jpg');background-size:cover;background-position:center;"></div><div class="mosaic-label">Community Feast</div></div>
+      <div class="mosaic-cell c6" role="listitem" onclick="openLightbox('assets/Gallary%20Pictures/Puja-Web/2.jpg')"><div class="mosaic-inner" style="background-image:url('assets/Gallary%20Pictures/Puja-Web/2.jpg');background-size:cover;background-position:center;"></div><div class="mosaic-label">Little Devotees</div></div>
+      <div class="mosaic-cell c7" role="listitem" onclick="openLightbox('assets/Gallary%20Pictures/Puja-Web/8.jpg')"><div class="mosaic-inner" style="background-image:url('assets/Gallary%20Pictures/Puja-Web/8.jpg');background-size:cover;background-position:center;"></div><div class="mosaic-label">Sindur Khela</div></div>
+      <div class="mosaic-cell c8" role="listitem" onclick="openLightbox('assets/Gallary%20Pictures/Puja-Web/5.jpg')"><div class="mosaic-inner" style="background-image:url('assets/Gallary%20Pictures/Puja-Web/5.jpg');background-size:cover;background-position:center;"></div><div class="mosaic-label">The Farewell</div></div>
+    </div>
+    <div class="gallery-more-wrap">
+      <a class="btn btn-gold magnetic" href="https://srijoniculturalsociety-my.sharepoint.com/:f:/g/personal/connect_srijoni_org/IgD9S2-3am44QYhTAanPW5qHAdZNARf_y6gOzzft11B_wBs?e=dmiGQQ" target="_blank" rel="noopener"><span>View More Photos &amp; Video</span></a>
     </div>
   </div>
 
@@ -1930,6 +1939,23 @@ function toggleFaq(btn){
 /* ----- Scroll Reveal ----- */
 const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}});},{threshold:0.12});
 document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-up,.reveal-scale,.stagger').forEach(el=>observer.observe(el));
+
+/* ----- Gallery Lightbox ----- */
+function openLightbox(src){
+  document.getElementById('lightboxImg').src=src;
+  document.getElementById('lightboxOverlay').classList.add('active');
+  document.body.style.overflow='hidden';
+}
+function closeLightbox(){
+  document.getElementById('lightboxOverlay').classList.remove('active');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',(e)=>{if(e.key==='Escape')closeLightbox();});
 </script>
+
+<div class="lightbox-overlay" id="lightboxOverlay" onclick="closeLightbox()">
+  <button class="lightbox-close" aria-label="Close" onclick="closeLightbox()">&times;</button>
+  <img id="lightboxImg" src="" alt="Enlarged gallery photo" onclick="event.stopPropagation()"/>
+</div>
 </body>
 </html>

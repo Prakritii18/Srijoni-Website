@@ -1,1 +1,9 @@
 .DS_Store
+
+# Raw phone-camera originals (HEIC/MOV) — never committed, only the compressed
+# web-ready output in Puja-Web/ is tracked.
+assets/Gallary Pictures/Puja/
+
+# Compressed video is kept locally only for now (355MB, exceeds GitHub's 100MB
+# limit) until it's hosted externally (YouTube/Drive/etc.) and embedded instead.
+assets/Gallary Pictures/Puja-Web/puja-highlight.mp4
