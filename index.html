@@ -262,6 +262,12 @@ section{padding:4rem 2rem;position:relative;}
 .hero-title{font-family:'Playfair Display',serif;font-size:clamp(3.4rem,8vw,7rem);line-height:1.05;margin-bottom:1.1rem;}
 .hero-title .row{display:block;}
 .hero-title .accent{color:var(--gold);font-style:italic;}
+.hero-title .row.accent .split-word{padding:0.18em 0.28em 0.55em 0.12em;margin:-0.18em -0.28em -0.55em -0.12em;overflow:visible;}
+.srijoni-gold{background:linear-gradient(115deg,#C8922A 0%,#FFFFFF 30%,#FFF9EC 50%,#FFFFFF 70%,#C8922A 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;position:relative;z-index:1;display:inline-block;transform-origin:center 75%;}
+.hero-title .row.accent .split-word span.srijoni-gold{animation-name:wordUp,srijoniShine,srijoniWave;animation-duration:1s,3s,3.4s;animation-timing-function:var(--ease-out),ease-in-out,ease-in-out;animation-delay:0.62s,1.8s,1.8s;animation-iteration-count:1,infinite,infinite;animation-fill-mode:forwards,none,none;}
+@keyframes srijoniShine{0%,100%{background-position:0% 50%;}50%{background-position:160% 50%;}}
+@keyframes srijoniWave{0%,100%{transform:translateY(0) rotate(0deg);}25%{transform:translateY(-5px) rotate(-1.4deg);}50%{transform:translateY(0) rotate(0deg);}75%{transform:translateY(5px) rotate(1.4deg);}}
+@media (prefers-reduced-motion:reduce){.hero-title .row.accent .split-word span.srijoni-gold{animation:none;background-position:35% 50%;transform:none;}}
 .hero-subtitle{font-size:0.95rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(253,246,227,0.6);margin-bottom:3rem;}
 .hero-btns{display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap;}
 @keyframes heroRise{from{opacity:0;transform:translateY(26px);}to{opacity:1;transform:translateY(0);}}
@@ -715,7 +721,7 @@ footer{background:#050100;padding:6rem 2rem 2rem;position:relative;overflow:hidd
   <div class="hero-content">
     <h1 class="hero-title">
       <span class="row"><span class="split-word"><span>Welcome</span></span> <span class="split-word"><span>to</span></span></span>
-      <span class="row accent"><span class="split-word"><span>Srijoni</span></span></span>
+      <span class="row accent"><span class="split-word"><span class="srijoni-gold">Srijoni</span></span></span>
     </h1>
     <p class="hero-subtitle">CULTURE &nbsp;•&nbsp; COMMUNITY &nbsp;•&nbsp; SERVICE</p>
     <div class="hero-btns">
@@ -816,7 +822,7 @@ footer{background:#050100;padding:6rem 2rem 2rem;position:relative;overflow:hidd
       <p>It gives me immense pleasure now that SRIJONI CULTURAL SOCIETY, is extremely happy to share that they are going to celebrate Durga Puja, a community celebration, during Navratri in October, 2026.</p>
       <p>It is Srijoni's 14th year of Durga Puja. The Festival of Durga Puja marks the victory over evils, bringing togetherness amongst the worshippers.</p>
       <p>SRIJONI will be organizing Durga Puja at the time when the nation is tormented with slew of injuries inflicted upon us on various accounts. We may pray to our mother Durga to give us enough strength and wisdom to rise above the division of mankind and spread the message of LOVE, BROTHERHOOD, UNITY &amp; HUMANITY.</p>
-      <p>It is my proud privilege to welcome all the members and the residents of neighbourhood to visit our Puja Pandal at Sector 119, Noida (Ground opposite to Mother Dairy) from 16th October -20th October, 2026. Be the part of the festivity.</p>
+      <p>It is my proud privilege to welcome all the members and the residents of neighbourhood to visit our Puja Pandal at Sector 119, Noida (Ground opposite to Mother Dairy) from 16th October - 21st October, 2026. Be the part of the festivity.</p>
       <p>Social gathering during Durga Puja strengthens the bond of brotherhood and guides the people on the path of righteousness &amp; virtuousness. We sincerely hope that let this puja renew our bonds and propel all of us towards a brighter, prosperous and harmonious future.</p>
       <p>Jai Maa Durga!!</p>
     </div>
@@ -952,7 +958,7 @@ footer{background:#050100;padding:6rem 2rem 2rem;position:relative;overflow:hidd
         <p class="section-label">Mark your calendar</p>
         <h2 class="section-title">Durga Puja 2026</h2>
         <div class="divider center"></div>
-        <p class="section-body">Sharadotsav 2026 &nbsp;|&nbsp; 16th - 20th October 2026<br/><a href="https://maps.app.goo.gl/1TZEzbAE6NjicXj2A" target="_blank" rel="noopener" style="color:var(--gold);white-space:nowrap;font-size:clamp(0.72rem, 3.6vw, 1rem);display:inline-block;">Sector 119 Park, Noida (Opposite to Mother Dairy)</a></p>
+        <p class="section-body">Sharadotsav 2026 &nbsp;|&nbsp; 16th - 21st October 2026<br/><a href="https://maps.app.goo.gl/1TZEzbAE6NjicXj2A" target="_blank" rel="noopener" style="color:var(--gold);white-space:nowrap;font-size:clamp(0.72rem, 3.6vw, 1rem);display:inline-block;">Sector 119 Park, Noida (Opposite to Mother Dairy)</a></p>
         <div class="countdown-grid stagger stagger-drop" id="pujaCountdown" aria-label="Countdown to Durga Puja 2026">
           <div class="stat-box cd-box"><div class="stat-num" id="cdDays">00</div><div class="stat-label">Days</div></div>
           <div class="stat-box cd-box"><div class="stat-num" id="cdHours">00</div><div class="stat-label">Hours</div></div>
