@@ -358,13 +358,13 @@ function buildReceiptPDF(data){
 
 // Saves the PDF to Drive and logs the submission to the Sheet, both via the Apps Script backend.
 async function saveToGoogle(data, pdfBase64, fileBase){
-  if(!APPS_SCRIPT_URL) return { saved: false, reason: 'no-script-url' };
+  if(!APPS_SCRIPT_URL) return { saved: false, emailSent: false, reason: 'no-script-url' };
   try{
     const json = await callAppsScript({ action: 'save', data: data, pdfBase64: pdfBase64, fileBase: fileBase });
-    return { saved: !!json.success, driveLink: json.driveLink || '', reason: json.error || '' };
+    return { saved: !!json.success, emailSent: !!json.emailSent, driveLink: json.driveLink || '', reason: json.error || '' };
   }catch(err){
     console.warn('Saving to Google failed (local download still succeeded):', err);
-    return { saved: false, reason: 'network-error' };
+    return { saved: false, emailSent: false, reason: 'network-error' };
   }
 }
 
@@ -419,9 +419,18 @@ document.getElementById('receiptForm').addEventListener('submit', async function
     const saveResult = await saveToGoogle(data, pdfBase64, fileBase);
 
     statusBox.className = 'status success';
-    statusBox.textContent = 'Receipt ' + data.receiptNo + ' generated and downloaded.' +
-      (saveResult.saved ? ' A copy was saved to Google Drive and logged.' :
-        (APPS_SCRIPT_URL ? ' (Cloud save failed — please save this copy manually.)' : ' (Cloud save not configured yet — this copy exists only on this device.)'));
+    let statusMsg = 'Receipt ' + data.receiptNo + ' generated and downloaded.';
+    if(saveResult.saved){
+      statusMsg += ' A copy was saved to Google Drive and logged.';
+      if(data.email){
+        statusMsg += saveResult.emailSent
+          ? ' Emailed to ' + data.email + '.'
+          : ' (Could not email ' + data.email + ' — please forward the PDF manually.)';
+      }
+    }else{
+      statusMsg += APPS_SCRIPT_URL ? ' (Cloud save failed — please save this copy manually.)' : ' (Cloud save not configured yet — this copy exists only on this device.)';
+    }
+    statusBox.textContent = statusMsg;
     statusBox.style.display = 'block';
     this.reset();
     document.getElementById('dateOfPayment').valueAsDate = new Date();

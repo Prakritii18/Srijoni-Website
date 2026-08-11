@@ -85,7 +85,29 @@ function doPost(e) {
       file.getUrl()
     ]);
 
-    return ContentService.createTextOutput(JSON.stringify({ success: true, driveLink: file.getUrl() }))
+    var emailSent = false;
+    var donorEmail = (data.email || '').trim();
+    if (donorEmail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(donorEmail)) {
+      try {
+        MailApp.sendEmail({
+          to: donorEmail,
+          subject: 'Your Donation Receipt — ' + data.receiptNo + ' | Srijoni Cultural Society',
+          body: 'Dear ' + data.donorName + ',\n\n' +
+            'Thank you for your generous ' + data.purpose.toLowerCase() + ' of Rs. ' + data.amount + ' to Srijoni Cultural Society.\n' +
+            'Please find your official receipt (' + data.receiptNo + ') attached to this email.\n\n' +
+            'Warm regards,\nTeam Srijoni\nconnect@srijoni.org',
+          attachments: [blob],
+          name: 'Srijoni Cultural Society'
+        });
+        emailSent = true;
+      } catch (mailErr) {
+        // Non-fatal — the receipt is still saved to Drive/Sheet even if the email fails
+        // (e.g. daily Gmail send quota reached). Logged for visibility only.
+        Logger.log('Email send failed for ' + donorEmail + ': ' + mailErr);
+      }
+    }
+
+    return ContentService.createTextOutput(JSON.stringify({ success: true, driveLink: file.getUrl(), emailSent: emailSent }))
       .setMimeType(ContentService.MimeType.JSON);
   }
 
