@@ -29,6 +29,8 @@ h1{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,5vw,2.4rem);margi
 .field label{display:block;font-size:0.78rem;letter-spacing:0.05em;text-transform:uppercase;color:rgba(253,246,227,0.7);margin-bottom:0.5rem;}
 .field input,.field select{width:100%;padding:0.75rem 0.9rem;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:6px;color:var(--cream);font-family:'Inter',sans-serif;font-size:0.95rem;outline:none;transition:border-color .2s;}
 .field input:focus,.field select:focus{border-color:var(--gold);}
+.field input[type="date"]{color-scheme:dark;}
+.field input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(1);cursor:pointer;}
 .field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C8922A' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 0.9rem center;}
 .field select option{color:#1A0A00;background:#FDF6E3;}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
@@ -127,9 +129,19 @@ h1{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,5vw,2.4rem);margi
       <label for="collectedBy">Collected By <span class="required">*</span></label>
       <select id="collectedBy" required>
         <option value="" disabled selected>Select</option>
+        <option value="Amardeep Bardhan">Amardeep Bardhan</option>
         <option value="Amitabha Ganguly">Amitabha Ganguly</option>
-        <option value="Prashant Malik">Prashant Malik</option>
         <option value="Anindita Bhatti">Anindita Bhatti</option>
+        <option value="Anjan Mukherjee">Anjan Mukherjee</option>
+        <option value="Ashish Roy">Ashish Roy</option>
+        <option value="Bijay Kumar">Bijay Kumar</option>
+        <option value="Dipak Biswas">Dipak Biswas</option>
+        <option value="Goutam Bose">Goutam Bose</option>
+        <option value="Prashant Malik">Prashant Malik</option>
+        <option value="Sachin Pandey">Sachin Pandey</option>
+        <option value="Santanu Deb">Santanu Deb</option>
+        <option value="Sudipto Das">Sudipto Das</option>
+        <option value="Surojit Chatterjee">Surojit Chatterjee</option>
         <option value="Other">Other</option>
       </select>
     </div>
