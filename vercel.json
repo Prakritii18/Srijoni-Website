@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/viewevent",
+      "destination": "https://go.allevents.in/lcjg3",
+      "permanent": false
+    }
+  ]
+}
