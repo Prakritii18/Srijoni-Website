@@ -228,6 +228,12 @@ section{padding:4rem 2rem;position:relative;}
 .btn-gold:hover{color:#fff;}
 .btn-outline{background:transparent;border:1px solid var(--gold);color:var(--gold);}
 .btn-outline:hover{background:var(--gold);color:var(--dark);}
+.btn-event{background:linear-gradient(135deg,#E8650A,var(--gold),#F5C563,var(--gold),#E8650A);background-size:250% 250%;color:#000;font-weight:700;border:1px solid rgba(255,244,214,0.6);box-shadow:0 0 14px rgba(var(--gold-rgb),0.5),0 4px 18px rgba(0,0,0,0.35);animation:eventGradientShift 4s ease-in-out infinite;}
+@keyframes eventGradientShift{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
+.btn-event::after{content:'';position:absolute;top:0;left:-60%;width:35%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,0.75),transparent);transform:skewX(-20deg);animation:eventShine 3.2s ease-in-out infinite;animation-delay:1.4s;pointer-events:none;z-index:1;}
+@keyframes eventShine{0%{left:-60%;}40%{left:130%;}100%{left:130%;}}
+.btn-event:hover{box-shadow:0 0 22px rgba(var(--gold-rgb),0.75),0 6px 22px rgba(0,0,0,0.4);}
+@media (prefers-reduced-motion:reduce){.btn-event{animation:none;}.btn-event::after{display:none;}}
 .magnetic{will-change:transform;}
 
 /* Rangoli decorative motif */
@@ -742,7 +748,7 @@ src="https://www.facebook.com/tr?id=1075491671521542&ev=PageView&noscript=1"
     </h1>
     <p class="hero-subtitle">CULTURE &nbsp;•&nbsp; COMMUNITY &nbsp;•&nbsp; SERVICE</p>
     <div class="hero-btns">
-      <a class="btn btn-outline magnetic" href="https://go.allevents.in/lcjg3" target="_blank" rel="noopener"><span>View the Event</span></a>
+      <a class="btn btn-event magnetic" href="https://go.allevents.in/lcjg3" target="_blank" rel="noopener"><span>View the Event</span></a>
       <a class="btn btn-gold magnetic" href="#join"><span>Become a Member</span></a>
     </div>
   </div>
