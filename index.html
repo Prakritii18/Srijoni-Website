@@ -1890,10 +1890,12 @@ if(window.matchMedia('(pointer:fine)').matches && !prefersReducedMotion){
     if(sectionSlugs.indexOf(slug)!==-1){ scrollToSlug(slug); }
     else { window.scrollTo({top:0,behavior:'smooth'}); }
   });
-  window.addEventListener('load',function(){
+  function initialScroll(){
     var slug=location.pathname.replace(/^\/|\/$/g,'');
-    if(sectionSlugs.indexOf(slug)!==-1){ setTimeout(function(){ scrollToSlug(slug); },150); }
-  });
+    if(sectionSlugs.indexOf(slug)!==-1){ scrollToSlug(slug); }
+  }
+  initialScroll();
+  window.addEventListener('load',function(){ setTimeout(initialScroll,150); });
 })();
 
 /* ----- Mobile Menu ----- */
