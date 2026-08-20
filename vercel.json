@@ -5,5 +5,15 @@
       "destination": "https://go.allevents.in/lcjg3",
       "permanent": false
     }
+  ],
+  "rewrites": [
+    { "source": "/about", "destination": "/index.html" },
+    { "source": "/puja", "destination": "/index.html" },
+    { "source": "/social", "destination": "/index.html" },
+    { "source": "/gallery", "destination": "/index.html" },
+    { "source": "/sponsors", "destination": "/index.html" },
+    { "source": "/join", "destination": "/index.html" },
+    { "source": "/contact", "destination": "/index.html" },
+    { "source": "/donate", "destination": "/index.html" }
   ]
 }
