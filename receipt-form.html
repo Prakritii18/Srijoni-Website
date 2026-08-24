@@ -380,6 +380,13 @@ async function saveToGoogle(data, pdfBase64, fileBase){
   }
 }
 
+// Warns if someone tries to close/navigate away while a receipt is still being
+// saved to Google Drive/Sheets, so the upload doesn't get silently killed mid-flight.
+let saveInProgress = false;
+window.addEventListener('beforeunload', function(e){
+  if(saveInProgress){ e.preventDefault(); e.returnValue = ''; }
+});
+
 document.getElementById('receiptForm').addEventListener('submit', async function(e){
   e.preventDefault();
   const statusBox = document.getElementById('statusBox');
@@ -425,10 +432,17 @@ document.getElementById('receiptForm').addEventListener('submit', async function
 
     const fileBase = sanitizeForFilename(receiptNo) + '_' + sanitizeForFilename(data.donorName);
     const doc = buildReceiptPDF(data);
-    doc.save(fileBase + '.pdf');
-
     const pdfBase64 = doc.output('datauristring').split(',')[1];
+
+    // Save to Drive/Sheet/email BEFORE triggering the local download — the download
+    // happens instantly and feels "done", so if it fired first people would close the
+    // tab or navigate away immediately, silently killing this still-pending upload.
+    submitBtn.textContent = 'Saving to Google Drive...';
+    saveInProgress = true;
     const saveResult = await saveToGoogle(data, pdfBase64, fileBase);
+    saveInProgress = false;
+
+    doc.save(fileBase + '.pdf');
 
     statusBox.className = 'status success';
     let statusMsg = 'Receipt ' + data.receiptNo + ' generated and downloaded.';
@@ -453,6 +467,7 @@ document.getElementById('receiptForm').addEventListener('submit', async function
     statusBox.textContent = 'Something went wrong generating the receipt. Please try again.';
     statusBox.style.display = 'block';
   }finally{
+    saveInProgress = false;
     submitBtn.disabled = false;
     submitBtn.textContent = 'Generate & Download Receipt';
   }
