@@ -579,14 +579,7 @@ section{padding:4rem 2rem;position:relative;}
 /* ===== DONATE ===== */
 .donate{background:var(--bg2);text-align:center;overflow:hidden;}
 .donate-inner{max-width:700px;margin:0 auto;position:relative;}
-.donate-bank{margin:2rem 0;padding:1.5rem;border:1px solid var(--border);background:var(--bg);text-align:left;}
-.bank-title{font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
-.bank-row{display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid rgba(var(--gold-rgb),0.08);font-size:0.85rem;gap:1rem;}
-.bank-row:last-child{border-bottom:none;}
-.bank-key{color:rgba(253,246,227,0.55);}
-.bank-val{color:rgba(253,246,227,0.85);font-weight:500;text-align:right;}
-.bank-row-qr{align-items:center;}
-.upi-qr-img{width:100px;height:100px;border:1px solid rgba(var(--gold-rgb),0.3);background:#fff;padding:4px;object-fit:contain;}
+.donate-razorpay{margin:2rem 0;display:flex;justify-content:center;}
 
 /* ===== FOOTER ===== */
 footer{background:#050100;padding:6rem 2rem 2rem;position:relative;overflow:hidden;}
@@ -1510,16 +1503,9 @@ src="https://www.facebook.com/tr?id=1075491671521542&ev=PageView&noscript=1"
     <h2 class="section-title">Make a Donation</h2>
     <div class="divider center"></div>
     <p class="section-body">Join us in preserving our cultural heritage and expanding initiatives that bring communities together and create meaningful social impact. Every contribution helps us reach more lives and build a stronger, more compassionate community.</p>
-    <div class="donate-bank reveal">
-      <div class="bank-title">Bank Transfer Details</div>
-      <div class="bank-row"><span class="bank-key">Account Name</span><span class="bank-val">Srijoni Cultural Society</span></div>
-      <div class="bank-row"><span class="bank-key">Account Number</span><span class="bank-val">250601001734</span></div>
-      <div class="bank-row"><span class="bank-key">IFSC Code</span><span class="bank-val">ICIC0002506</span></div>
-      <div class="bank-row"><span class="bank-key">Bank</span><span class="bank-val">ICICI Bank</span></div>
-      <div class="bank-row bank-row-qr"><span class="bank-key">UPI QR</span><img src="assets/upi-qr.png" alt="Srijoni Cultural Society UPI QR code" class="upi-qr-img"/></div>
+    <div class="donate-razorpay reveal">
+      <form><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_TTaaBCCwwN0JnK" async></script></form>
     </div>
-    <a href="/join" class="btn btn-outline magnetic" style="margin-top:1rem;display:inline-block;"><span>Donate via Membership →</span></a>
-    <p style="margin-top:1rem;font-size:0.75rem;color:rgba(253,246,227,0.3);">Payment gateway integration coming soon. For now, please use bank transfer or UPI.</p>
   </div>
 </section>
 
