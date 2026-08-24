@@ -632,6 +632,11 @@ footer{background:#050100;padding:6rem 2rem 2rem;position:relative;overflow:hidd
 .back-to-top .ring circle.fill{stroke:var(--gold);stroke-dasharray:145;stroke-dashoffset:145;transition:stroke-dashoffset 0.1s linear;}
 @media(max-width:600px){.back-to-top{bottom:1.2rem;right:1.2rem;width:46px;height:46px;}}
 
+.mobile-donate-float{display:none;}
+@media(max-width:900px){
+  .mobile-donate-float{display:block;position:fixed;bottom:1.2rem;left:1.2rem;z-index:900;transform:scale(0.82);transform-origin:bottom left;filter:drop-shadow(0 4px 14px rgba(0,0,0,0.45));}
+}
+
 /* ===== RESPONSIVE ===== */
 @media(max-width:900px){
   nav{padding:1rem 1.5rem;}
@@ -1620,6 +1625,11 @@ src="https://www.facebook.com/tr?id=1075491671521542&ev=PageView&noscript=1"
   <svg class="ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><circle class="fill" cx="26" cy="26" r="23"/></svg>
   <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
+
+<!-- ===== FLOATING DONATE (mobile only) ===== -->
+<div class="mobile-donate-float">
+  <form><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_TTaaBCCwwN0JnK" async></script></form>
+</div>
 
 <!-- ===== SCRIPTS ===== -->
 <script>
