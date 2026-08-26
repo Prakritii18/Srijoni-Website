@@ -252,22 +252,32 @@ async function callAppsScript(payload){
 
 // Sequential, atomic counter from the Apps Script backend (locked server-side, so two people
 // submitting at once can't collide) — the fiscal year label is part of the key, so it
-// naturally restarts at 1 every April 1st. Falls back to a per-device localStorage counter
-// only if the script isn't configured yet or is briefly unreachable.
+// naturally restarts at 1 every April 1st.
+//
+// No local fallback numbering: a fabricated per-device number can silently collide with or
+// diverge from the real server-side sequence (this happened twice — receipts got issued as
+// "001" instead of the correct next number, because a slow/dropped response was mistaken for
+// the request never reaching the server, when in fact it had already incremented the real
+// counter). If the server can't be reached after a few retries, we stop and let the user retry
+// rather than ever hand out an unreserved number.
 async function getNextReceiptNumber(fyLabel){
-  if(APPS_SCRIPT_URL){
+  if(!APPS_SCRIPT_URL){
+    throw new Error('Receipt numbering is not configured (no Apps Script URL set).');
+  }
+  const attempts = 3;
+  let lastErr;
+  for(let i = 0; i < attempts; i++){
     try{
       const json = await callAppsScript({ action: 'nextNumber', fyLabel: fyLabel });
       if(json.success && typeof json.value === 'number') return json.value;
       throw new Error('Unexpected Apps Script response');
     }catch(err){
-      console.warn('Apps Script counter unavailable, using local fallback counter:', err);
+      lastErr = err;
+      console.warn('Apps Script counter attempt ' + (i + 1) + ' failed:', err);
+      if(i < attempts - 1) await new Promise(r => setTimeout(r, 1200));
     }
   }
-  const lsKey = 'srijoni_receipt_counter_' + fyLabel;
-  const next = parseInt(localStorage.getItem(lsKey) || '0', 10) + 1;
-  localStorage.setItem(lsKey, String(next));
-  return next;
+  throw new Error('Could not reach the numbering server after ' + attempts + ' attempts: ' + lastErr);
 }
 
 function sanitizeForFilename(str){
@@ -464,7 +474,9 @@ document.getElementById('receiptForm').addEventListener('submit', async function
   }catch(err){
     console.error(err);
     statusBox.className = 'status error';
-    statusBox.textContent = 'Something went wrong generating the receipt. Please try again.';
+    statusBox.textContent = /numbering server/.test(err.message)
+      ? 'Could not reach the numbering server after several tries. No receipt was generated — please check your connection and try again.'
+      : 'Something went wrong generating the receipt. Please try again.';
     statusBox.style.display = 'block';
   }finally{
     saveInProgress = false;
