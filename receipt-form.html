@@ -195,6 +195,17 @@ const PAGE_PASSWORD = "Srijoni@2026";
 // Leave blank to fall back to a local-only counter with no cloud save (until configured).
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz_mpGqqcsDmVy2bTiqZR2Qj8hcttXG54958tu1YjPCiQdKoYxyH-dlY5-jY8-1QVfN/exec";
 
+// Preloaded once so buildReceiptPDF() can stay synchronous. Uses the red/black
+// wordmark+eyes lockup (receipt-logo.png, 16:9) rather than the site's gold-on-dark
+// nav logo, since that one is designed for a dark background and would be barely
+// visible on the PDF's white page.
+let logoDataUrl = null;
+fetch('assets/receipt-logo.png').then(r => r.blob()).then(blob => {
+  const reader = new FileReader();
+  reader.onload = () => { logoDataUrl = reader.result; };
+  reader.readAsDataURL(blob);
+}).catch(err => console.warn('Could not preload receipt logo:', err));
+
 document.getElementById('collectedBy').addEventListener('change', function(){
   document.getElementById('collectedByOtherWrap').style.display = this.value === 'Other' ? 'block' : 'none';
 });
@@ -295,6 +306,10 @@ function buildReceiptPDF(data){
   const marginX = 56;
   let y = 70;
 
+  if(logoDataUrl){
+    try{ doc.addImage(logoDataUrl, 'PNG', marginX, y - 30, 125, 71); }catch(e){ console.warn('Logo embed failed:', e); }
+  }
+
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(20);
   doc.setTextColor(139, 26, 26);
@@ -317,9 +332,9 @@ function buildReceiptPDF(data){
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(16);
   doc.setTextColor(20, 20, 20);
-  doc.text('DONATION RECEIPT', pageWidth / 2, y, { align: 'center' });
+  doc.text('PAYMENT / DONATION RECEIPT', pageWidth / 2, y, { align: 'center' });
   doc.setLineWidth(0.75);
-  const titleWidth = doc.getTextWidth('DONATION RECEIPT');
+  const titleWidth = doc.getTextWidth('PAYMENT / DONATION RECEIPT');
   doc.line(pageWidth/2 - titleWidth/2, y + 4, pageWidth/2 + titleWidth/2, y + 4);
 
   y += 46;
@@ -354,7 +369,7 @@ function buildReceiptPDF(data){
 
   y += 28;
   const amountWords = numberToWordsIndian(data.amount) + ' Only';
-  const thankText = 'Thank you for your donation of Rs. ' + data.amount.toLocaleString('en-IN') +
+  const thankText = 'Thank you for your payment/donation of Rs. ' + data.amount.toLocaleString('en-IN') +
     ' (Rupees ' + amountWords + ') through ' + data.modeOfPayment + ' towards ' + data.purpose + '.';
   const thankLines = doc.splitTextToSize(thankText, pageWidth - marginX*2);
   doc.text(thankLines, marginX, y);
