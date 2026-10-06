@@ -91,9 +91,9 @@ function doPost(e) {
       try {
         MailApp.sendEmail({
           to: donorEmail,
-          subject: 'Your Donation Receipt — ' + data.receiptNo + ' | Srijoni Cultural Society',
+          subject: 'Your Payment/Donation Receipt — ' + data.receiptNo + ' | Srijoni Cultural Society',
           body: 'Dear ' + data.donorName + ',\n\n' +
-            'Thank you for your generous ' + data.purpose.toLowerCase() + ' of Rs. ' + data.amount + ' to Srijoni Cultural Society.\n' +
+            'Thank you for your generous Payment/Donation of Rs. ' + data.amount + ' to Srijoni Cultural Society.\n' +
             'Please find your official receipt (' + data.receiptNo + ') attached to this email.\n\n' +
             'Warm regards,\nTeam Srijoni\nconnect@srijoni.org',
           attachments: [blob],

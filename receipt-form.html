@@ -108,9 +108,14 @@ h1{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,5vw,2.4rem);margi
           <option value="Sponsorship">Sponsorship</option>
           <option value="Stalls/ Exhibition">Stalls/ Exhibition</option>
           <option value="Social Activities">Social Activities</option>
+          <option value="Anandamela">Anandamela</option>
           <option value="Others">Others</option>
         </select>
       </div>
+    </div>
+    <div class="field" id="purposeOtherWrap" style="display:none;">
+      <label for="purposeOther">Mention Purpose <span class="required">*</span></label>
+      <input type="text" id="purposeOther"/>
     </div>
     <div class="row2">
       <div class="field">
@@ -209,6 +214,16 @@ fetch('assets/receipt-logo.png').then(r => r.blob()).then(blob => {
 document.getElementById('collectedBy').addEventListener('change', function(){
   document.getElementById('collectedByOtherWrap').style.display = this.value === 'Other' ? 'block' : 'none';
 });
+
+// "Others" reveals a mandatory free-text purpose; any other choice hides and clears it.
+function syncPurposeOther(){
+  const isOthers = document.getElementById('purpose').value === 'Others';
+  const input = document.getElementById('purposeOther');
+  document.getElementById('purposeOtherWrap').style.display = isOthers ? 'block' : 'none';
+  input.required = isOthers;
+  if(!isOthers) input.value = '';
+}
+document.getElementById('purpose').addEventListener('change', syncPurposeOther);
 
 function numberToWordsIndian(num){
   const a = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten',
@@ -434,6 +449,18 @@ document.getElementById('receiptForm').addEventListener('submit', async function
     return;
   }
 
+  const purposeSelect = document.getElementById('purpose').value;
+  const purposeOtherVal = document.getElementById('purposeOther').value.trim();
+
+  if(purposeSelect === 'Others' && !purposeOtherVal){
+    statusBox.className = 'status error';
+    statusBox.textContent = 'Please mention the purpose.';
+    statusBox.style.display = 'block';
+    document.getElementById('purposeOther').focus();
+    return;
+  }
+
+  const purpose = purposeSelect === 'Others' ? purposeOtherVal : purposeSelect;
   const collectedBy = collectedBySelect === 'Other' ? collectedByOtherVal : collectedBySelect;
   const paymentDateObj = new Date(document.getElementById('dateOfPayment').value + 'T00:00:00');
   const now = new Date();
@@ -451,7 +478,7 @@ document.getElementById('receiptForm').addEventListener('submit', async function
       mobile: document.getElementById('mobile').value.trim(),
       email: document.getElementById('email').value.trim(),
       amount: Number(document.getElementById('amount').value),
-      purpose: document.getElementById('purpose').value,
+      purpose: purpose,
       modeOfPayment: document.getElementById('modeOfPayment').value,
       dateOfPayment: formatDate(paymentDateObj),
       collectedBy: collectedBy,
@@ -490,6 +517,7 @@ document.getElementById('receiptForm').addEventListener('submit', async function
     this.reset();
     document.getElementById('dateOfPayment').valueAsDate = new Date();
     document.getElementById('collectedByOtherWrap').style.display = 'none';
+    syncPurposeOther();
   }catch(err){
     console.error(err);
     statusBox.className = 'status error';
